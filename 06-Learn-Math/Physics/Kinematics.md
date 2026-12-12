@@ -63,17 +63,16 @@ In 1D: $a = dv/dt = d^2x/dt^2$.
 > *(click to reveal)*
 >
 > **Reveal:** Python:
-> ```python
-> import numpy as np
-> g = 9.8
-> v0 = 15.0
-> # y(t) = y0 + v0*t - 1/2*g*t^2; solve y=0
-> coeff = [-0.5*g, v0, 0]   # a*t^2 + v*t + y0  (but y0=0 so constant term vanishes)
-> # Actually y(t) = v0*t - 0.5*g*t^2 = t*(v0 - 0.5*g*t)
-> roots = np.roots([-0.5*g, v0, 0])  # one root is t=0, the other is t = 2*v0/g
-> t_land = roots[1]
-> print(f"t_land = {t_land:.2f} s")  # ≈ 3.06 s
-> ```
+```python
+import numpy as np
+
+g, v0 = 9.8, 15.0
+
+# y(t) = v0*t - (1/2)*g*t^2 = t*(v0 - g*t/2), so the roots are t = 0 and t = 2*v0/g
+roots = np.roots([-0.5*g, v0, 0.0])     # np.roots returns them in unspecified order
+t_land = max(roots)                    # pick the positive (physical) one
+print(f"t_land = {t_land:.2f} s")      # 3.06 s
+```
 
 ## 4. The Three Constant-Acceleration Equations (SUVAT)
 
@@ -106,15 +105,15 @@ Near Earth's surface, $g \approx 9.81\,\text{m/s}^2$ downward. With "up = positi
 > **Reveal:** (a) At the peak $v = 0$, so $0 = v_0 - g t_{\text{peak}} \Rightarrow t_{\text{peak}} = v_0/g = 20/9.81 \approx 2.04\,\text{s}$. Then $y_{\text{peak}} = v_0 t_{\text{peak}} - \frac{1}{2}g t_{\text{peak}}^2 \approx 20.4\,\text{m}$. (b) Total time in air $= 2 t_{\text{peak}} \approx 4.08\,\text{s}$ (symmetry of parabola).
 
 > [!example] Python verification of peak height
-> ```python
-> v0, g = 20.0, 9.81
-> t_peak = v0/g
-> y_peak = v0*t_peak - 0.5*g*t_peak**2
-> print(f"peak height = {y_peak:.2f} m (expect ~20.4)")
-> # Also check total time
-> t_total = 2*t_peak
-> print(f"total time   = {t_total:.2f} s (expect ~4.08)")
-> ```
+```python
+v0, g = 20.0, 9.81
+t_peak = v0/g
+y_peak = v0*t_peak - 0.5*g*t_peak**2
+print(f"peak height = {y_peak:.2f} m (expect ~20.4)")
+# Also check total time
+t_total = 2*t_peak
+print(f"total time   = {t_total:.2f} s (expect ~4.08)")
+```
 
 ## 6. Projectile Motion (2D Constant Acceleration)
 
@@ -128,14 +127,14 @@ Treat horizontal and vertical motions **independently**. Horizontal: $a_x = 0$, 
 > A projectile is launched at $v_0 = 25\,\text{m/s}$, $\theta = 30^\circ$. What is the range $R$? (Neglect air resistance.)
 > *(click to reveal)*
 >
-> **Reveal:** $R = \dfrac{25^2 \sin(60^\circ)}{9.81} = \dfrac{625 \cdot \sqrt{3}/2}{9.81} \approx 55.1\,\text{m}$.
+> **Reveal:** $R = \dfrac{25^2 \sin(60^\circ)}{9.81} = \dfrac{625 \cdot \sqrt{3}/2}{9.81} \approx 55.2\,\text{m}$.
 
 > [!example] Python range calculation
-> ```python
-> v0, theta, g = 25.0, np.radians(30), 9.81
-> R = v0**2 * np.sin(2*theta) / g
-> print(f"range = {R:.2f} m (expect ~55.1)")
-> ```
+```python
+v0, theta, g = 25.0, np.radians(30), 9.81
+R = v0**2 * np.sin(2*theta) / g
+print(f"range = {R:.2f} m (expect ~55.2)")
+```
 
 ## Summary Table: Kinematics Symbols
 
@@ -162,6 +161,6 @@ Treat horizontal and vertical motions **independently**. Horizontal: $a_x = 0$, 
 
 ## Related
 
-- [[06-Math/Physics/Physics - Map of Content]] — the hub for the full course.
-- [[06-Math/Calculus]] — derivatives and integrals that turn $x(t)$ ↔ $v(t)$ ↔ $a(t)$.
-- [[06-Math/Discrete]] — the proof logic; conservation of energy and momentum are proved there.
+- [[Physics - Map of Content]] — the hub for the full course.
+- [[06-Learn-Math/Calculus]] — derivatives and integrals that turn $x(t)$ ↔ $v(t)$ ↔ $a(t)$.
+- [[06-Learn-Math/Discrete]] — the proof logic; conservation of energy and momentum are proved there.

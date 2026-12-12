@@ -58,15 +58,15 @@ The single most important skill in dynamics: **isolate the object** of interest,
 $$F_{x,\text{net}} = m a_x, \qquad F_{y,\text{net}} = m a_y.$$
 
 > [!example] Python: sliding block with friction
-> ```python
-> m, g, theta, mu_k = 3.0, 9.81, np.radians(30), 0.25
-> # Incline: mg sinθ down, mg cosθ normal, friction = mu_k * n opposite motion
-> n = m * g * np.cos(theta)              # normal force
-> f_k = mu_k * n                         # kinetic friction magnitude
-> a_x = g * np.sin(theta) - f_k / m    # net acceleration along incline
-> print(f"a = {a_x:.2f} m/s² down the incline")
-> # If a_x < 0 the block slides down; otherwise it won't start moving.
-> ```
+```python
+m, g, theta, mu_k = 3.0, 9.81, np.radians(30), 0.25
+# Incline: mg sinθ down, mg cosθ normal, friction = mu_k * n opposite motion
+n = m * g * np.cos(theta)              # normal force
+f_k = mu_k * n                         # kinetic friction magnitude
+a_x = g * np.sin(theta) - f_k / m    # net acceleration along incline
+print(f"a = {a_x:.2f} m/s² down the incline")
+# If a_x < 0 the block slides down; otherwise it won't start moving.
+```
 
 ## 4. Problem-Solving Strategy (the "4-Step Method")
 
@@ -95,14 +95,14 @@ For an object falling through air, drag $\propto v^2$ at high speed. Terminal ve
 > A skydiver of mass $m = 80\,\text{kg}$ has drag coefficient $C_d \approx 1.0$ and cross-sectional area $A \approx 0.7\,\text{m}^2$. Air density $\rho \approx 1.225\,\text{kg/m}^3$. What is $v_t$?
 > *(click to reveal)*
 >
-> **Reveal:** $v_t = \sqrt{\frac{2 \cdot 80 \cdot 9.81}{1.225 \cdot 1.0 \cdot 0.7}} \approx 54\,\text{m/s}$ (≈ 120 mph).
+> **Reveal:** $v_t = \sqrt{\frac{2 \cdot 80 \cdot 9.81}{1.225 \cdot 1.0 \cdot 0.7}} \approx 42.8\,\text{m/s}$ (≈ 96 mph).
 
 > [!example] Python terminal-velocity check
-> ```python
-> m, g, rho, Cd, A = 80.0, 9.81, 1.225, 1.0, 0.7
-> vt = np.sqrt(2*m*g / (rho*Cd*A))
-> print(f"terminal velocity = {vt:.1f} m/s (expect ~54)")
-> ```
+```python
+m, g, rho, Cd, A = 80.0, 9.81, 1.225, 1.0, 0.7
+vt = np.sqrt(2*m*g / (rho*Cd*A))
+print(f"terminal velocity = {vt:.1f} m/s (expect ~42.8)")
+```
 
 ## Summary Table: Newton's Second Law
 
@@ -126,7 +126,7 @@ For an object falling through air, drag $\propto v^2$ at high speed. Terminal ve
 
 ## Related
 
-- [[06-Math/Physics/Physics - Map of Content]] — the hub.
-- [[06-Math/Physics/Kinematics]] — the motion description you'll attach forces to.
-- [[06-Math/Calculus]] — derivatives (instantaneous velocity/acceleration) and integrals (work, impulse).
-- [[06-Math/Discrete]] — proofs of conservation laws (Noether's theorem, closed-system reasoning).
+- [[Physics - Map of Content]] — the hub.
+- [[Kinematics]] — the motion description you'll attach forces to.
+- [[06-Learn-Math/Calculus]] — derivatives (instantaneous velocity/acceleration) and integrals (work, impulse).
+- [[06-Learn-Math/Discrete]] — proofs of conservation laws (Noether's theorem, closed-system reasoning).

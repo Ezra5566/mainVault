@@ -175,7 +175,7 @@ For any propositional formula, list all 2ⁿ assignments, compute the formula ro
 - Next: [[Sets, Relations & Functions]] — apply this logic to the basic math objects.
 - Induction reappears in [[Combinatorics & Counting]] (identities) and [[Number Theory & Recurrence Relations]] (recurrences).
 - Predicate/quantifier form is used throughout [[Graph Theory]] proofs.
-- The continuous counterpart (limits, ε‑δ, "for all… there exists") lives in [[06-Math/Calculus/mathematics_master]] — the same quantifier discipline.
+- The continuous counterpart (limits, ε‑δ, "for all… there exists") lives in [[mathematics_master]] — the same quantifier discipline.
 - Hub: [[Discrete Mathematics - Map of Content]].
 
 ## 9. Self‑Test (active recall)

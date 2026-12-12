@@ -164,7 +164,7 @@
 
 *Related Notes:*
 - [[03-Resources/Knowledge Management System]]
-- [[06-Math/Mathematics for ML]]
+- [[Mathematics for ML]]
 - [[07-Cybersecurity/AI Security]]
 - [[09-Knowledge/Interdisciplinary Applications]]
 

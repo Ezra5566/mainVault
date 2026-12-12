@@ -1,4 +1,8 @@
-# Project Management Template
+---
+iconic: project
+---
+
+# 🚀 Project Management Template
 
 ## Project Overview
 - **Project Name:** 
@@ -75,3 +79,4 @@ gantt
 ---
 
 *Template last updated: May 14, 2026*
+*Iconic: the `iconic: project` frontmatter marker gives project notes the 🚀 rocket icon (blue) in the file explorer, tabs, quick switcher and inline titles via Iconic file rules.*

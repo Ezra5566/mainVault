@@ -70,8 +70,8 @@ flowchart LR
 - **Learning Topics:**
   - [[Generative AI - Map of Content]] ← AI/ML cluster hub (start here)
   - [[AI Engineering]] · [[Prompt Engineering]] · [[Python for AI]]
-  - [[05-AI-Research/AI Fundamentals]]
-  - [[06-Math/Mathematics for ML]]
+  - [[AI Fundamentals]]
+  - [[Mathematics for ML]]
   - [[09-Knowledge/Interdisciplinary Connections]]
   - [[HSK1-Basics]]
 

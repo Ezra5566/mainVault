@@ -1,4 +1,8 @@
-# Daily Note Template
+---
+iconic: daily
+---
+
+# 📅 Daily Note Template
 
 ## Date: {{date}}
 
@@ -116,3 +120,4 @@
 
 *Template updated: May 14, 2026*
 *To use: Copy this template and replace {{date}} with actual date (YYYY-MM-DD)*
+*Iconic: the `iconic: daily` frontmatter marker (plus everything in `08-Daily/`) gets the 🌅 sun icon (orange) in the file explorer, tabs, quick switcher and inline titles via Iconic file rules.*

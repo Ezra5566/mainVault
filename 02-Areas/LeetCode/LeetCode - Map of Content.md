@@ -64,7 +64,7 @@ status: reference
 
 ## Reading these notes well
 
-- **Python idioms used throughout** (all explained in [[05-AI-Research/Deep Dives/Python]]):
+- **Python idioms used throughout** (all explained in [[Python]]):
   - `dict` / `collections.Counter` / `defaultdict` / `deque` — counting & sliding windows.
   - `heapq` — min‑heap, top‑K, median.
   - Recursion + `@functools.lru_cache` — backtracking & memoized DP.
@@ -87,6 +87,6 @@ status: reference
 
 ## Related
 
-- **Python language deep‑dive:** [[05-AI-Research/Deep Dives/Python]] · [[05-AI-Research/Deep Dives/Python for AI]]
-- **The discrete‑math side of these:** [[06-Math/Discrete/Graph Theory]] · [[06-Math/Discrete/Combinatorics & Counting]]
+- **Python language deep‑dive:** [[Python]] · [[Python for AI]]
+- **The discrete‑math side of these:** [[Graph Theory]] · [[Combinatorics & Counting]]
 - **The AI/ML side of your CS story:** [[Generative AI - Map of Content]]

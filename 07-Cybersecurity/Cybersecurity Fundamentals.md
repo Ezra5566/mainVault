@@ -213,8 +213,8 @@
 ---
 
 *Related Notes:*
-- [[05-AI-Research/AI Fundamentals]]
-- [[06-Math/Mathematics for ML#Information Theory]]
+- [[AI Fundamentals]]
+- [[Mathematics for ML#Information Theory]]
 - [[08-Daily/Daily Security Checklist]]
 - [[09-Knowledge/Security Case Studies]]
 

@@ -1532,7 +1532,7 @@ Algebra and calculus are complementary branches of mathematics that together pro
 The integration of algebraic and calculus techniques is essential for advanced studies in science, technology, engineering, mathematics (STEM) fields, and is fundamental to modern artificial intelligence and data science applications.
 
 *Related Notes:*
-- [[05-AI-Research/AI Fundamentals]]
+- [[AI Fundamentals]]
 - [[03-Resources/Knowledge Management System]]
 - [[07-Cybersecurity/Cryptography Math]]
 - [[09-Knowledge/Mathematical Foundations of CS]]

@@ -232,8 +232,8 @@ These are ideas that naturally translate between fields:
 
 *Related Notes:*
 - [[03-Resources/Knowledge Management System]]
-- [[05-AI-Research/AI Fundamentals#Interdisciplinary Applications of AI]]
-- [[06-Math/Mathematics for ML#Applications in Other Fields]]
+- [[AI Fundamentals#Interdisciplinary Applications of AI]]
+- [[Mathematics for ML#Applications in Other Fields]]
 - [[07-Cybersecurity/Cybersecurity Fundamentals#Interdisciplinary Aspects]]
 - [[Daily_Habits#Learning Across Disciplines]]
 

@@ -553,4 +553,4 @@ def reorganizeString(s):
 
 - Next: [[03-Linked List & Binary Trees]] — pointer manipulation + recursion on trees.
 - Back to the index: [[LeetCode - Map of Content]].
-- Hashing patterns (Counter, defaultdict) are documented in [[05-AI-Research/Deep Dives/Python]] §"Stdlib Use Cases."
+- Hashing patterns (Counter, defaultdict) are documented in [[Python]] §"Stdlib Use Cases."

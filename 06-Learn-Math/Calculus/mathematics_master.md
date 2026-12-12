@@ -3033,7 +3033,7 @@ The mathematical concepts presented here are interconnected and build upon each 
 *Created: Comprehensive Mathematics Reference*
 
 *Related Notes:*
-- [[05-AI-Research/AI Fundamentals]]
+- [[AI Fundamentals]]
 - [[03-Resources/Knowledge Management System]]
 - [[07-Cybersecurity/Cryptography Math]]
 - [[09-Knowledge/Mathematical Foundations of CS]]

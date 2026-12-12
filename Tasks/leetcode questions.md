@@ -4,18 +4,19 @@ title: "leetcode questions"
 status: "todo"
 priority: "high"
 duration: 60
-due: "2026-10-22"
-scheduled: "2026-10-22"
+due: "2026-11-02"
+scheduled: "2026-11-02"
 is_all_day: true
 tags:
   - "python"
   - "math"
 group: "Inbox"
 created: "2026-10-21T19:25:26.679Z"
-modified: "2026-10-21T19:25:58.277Z"
+modified: "2026-11-02T05:51:13.631Z"
 kanban-id: "2a47dd24-cfe5-466f-8484-f1800168f892"
 rrule: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA"
 repeat_id: "c6061048-7fda-417b-97ac-d0453d8f1d8e"
+gcal-preserve-start: true
 type: "task"
 milestone: true
 kanban_name: "ezz"

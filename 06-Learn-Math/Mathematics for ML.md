@@ -175,7 +175,7 @@
 ---
 
 *Related Notes:*
-- [[05-AI-Research/AI Fundamentals]]
+- [[AI Fundamentals]]
 - [[mathematics_master]]
 - [[03-Resources/Knowledge Management System]]
 - [[07-Cybersecurity/Cryptography Math]]

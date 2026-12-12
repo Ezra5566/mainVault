@@ -1,4 +1,8 @@
-# Weekly Review
+---
+iconic: weekly
+---
+
+# 🔁 Weekly Review
 
 > Template for the end‑of‑week review. Each weekly note is named `YYYY-MM-DD - Weekly Review` (the Sunday or Friday of the week). Fill it in; don't create a new one per day.
 
@@ -40,3 +44,4 @@
 ---
 
 *One weekly review per week. Daily notes link to this via `[[Weekly Review Template]]`.*
+*Iconic: the `iconic: weekly` frontmatter marker (or a name ending in ` - Weekly Review`) gives weekly notes the 📆 calendar-range icon (purple) in the file explorer, tabs, quick switcher and inline titles via Iconic file rules.*

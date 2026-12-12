@@ -13,7 +13,7 @@ status: reference
 > [!abstract] What this branch is
 > Discrete math is the mathematics of **separated, countable things** — the opposite of calculus (continuous). It is the foundation of computer science, logic, and most of modern "proof-based" mathematics. If you study AI/CS, this is the unit that teaches you *how to reason rigorously*, not just how to compute.
 >
-> It pairs with the continuous side already in this vault: see [[Mathematics for ML]] (linear algebra + calculus) and [[06-Math/Calculus/mathematics_master]] — discrete and continuous are the two halves of the math you actually use.
+> It pairs with the continuous side already in this vault: see [[Mathematics for ML]] (linear algebra + calculus) and [[mathematics_master]] — discrete and continuous are the two halves of the math you actually use.
 >
 > **Study order** (each note is self-contained but reads best in this sequence):
 >
@@ -91,7 +91,7 @@ Most undergraduate "Discrete Mathematics" (e.g., Rosen's *Discrete Mathematics a
 ## Related Notes (across the vault)
 
 - [[Mathematics for ML]] — the continuous/linear side.
-- [[06-Math/Calculus/mathematics_master]] · [[06-Math/Calculus/math_formulas_comprehensive]] — calculus.
+- [[mathematics_master]] · [[math_formulas_comprehensive]] — calculus.
 - [[class_AI/Mathematics_for_AI_Weeks_2-4]] · [[class_AI/probability_and_statistics]] — the AI-adjacent math.
 - [[09-Knowledge/Study Plan/Mathematics Roadmap]] — the schedule; add this discrete branch to it.
 - [[Generative AI - Map of Content]] — the wider study cluster this supports.

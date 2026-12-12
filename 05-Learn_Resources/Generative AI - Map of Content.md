@@ -38,7 +38,7 @@ The `class_AI` modules, sequenced. Each is a course outline; the deep dives abov
 - [[matrices]] — matrix algebra, the shape of every neural‑net layer.
 - [[calculus_basics]] — derivatives and gradients, *why* we update weights.
 - [[probability_and_statistics]] — distributions, expectations, uncertainty, metrics.
-- Master references: [[06-Math/Mathematics for ML]], [[06-Math/Calculus/math_formulas_comprehensive]], [[06-Math/Calculus/mathematics_master]]
+- Master references: [[Mathematics for ML]], [[math_formulas_comprehensive]], [[mathematics_master]]
 
 **The point:** linear algebra *is* the shape of the data, calculus *is* the learning step, probability *is* the uncertainty. They're not separate subjects, they're the three moves every model makes.
 
@@ -80,9 +80,9 @@ The `class_AI` modules, sequenced. Each is a course outline; the deep dives abov
 ---
 
 ## Related Notes (outside the cluster)
-- [[05-AI-Research/AI Fundamentals]] — the research‑leaning overview
-- [[05-AI-Research/OCR]] — document understanding (CV + ML + NLP)
-- [[05-AI-Research/SHENYANG_AI_DETAILS]]
+- [[AI Fundamentals]] — the research‑leaning overview
+- [[OCR]] — document understanding (CV + ML + NLP)
+- [[SHENYANG_AI_DETAILS]]
 - [[09-Knowledge/Study Plan/Mathematics Roadmap]]
 - [[09-Knowledge/Study Plan/Chinese Roadmap]]
 - [[09-Knowledge/Interdisciplinary Connections]]

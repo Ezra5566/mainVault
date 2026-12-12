@@ -125,4 +125,4 @@ OCR is an AI technology that converts text in images into editable, searchable d
 
 > **Cluster hub:** see [[Generative AI - Map of Content]] for the full AI/ML map of content and study path.
 
-*Related: [[05-AI-Research/AI Fundamentals]] · [[class_AI/ai-healthcare]] (document understanding in practice)*
+*Related: [[AI Fundamentals]] · [[class_AI/ai-healthcare]] (document understanding in practice)*

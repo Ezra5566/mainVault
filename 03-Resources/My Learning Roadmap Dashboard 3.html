@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Learning Roadmap Dashboard</title>
+<meta name="claude:search" content="A personal study roadmap dashboard shown as a collapsible tree. It covers Python, AI engineering, mathematics, Chinese, physics, career and income. Tick items to track progress; it also has a weekly time plan and a stabilizing rules tab. Similar to a skill tree or study planner.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f6f2;--card:#fff;--tx:#1f1f1c;--mu:#6b6a63;--bd:#e2e0d8;--ac:#0f6e56;--now:#d9480f;--nx:#1c7ed6;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--card:#21211e;--tx:#ece9e0;--mu:#9a978c;--bd:#35342f;--ac:#3dc29a;--now:#ff8a4c;--nx:#5aa9ff}}
+:root[data-theme="dark"]{--bg:#161614;--card:#21211e;--tx:#ece9e0;--mu:#9a978c;--bd:#35342f;--ac:#3dc29a;--now:#ff8a4c;--nx:#5aa9ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0}p.s{color:var(--mu);margin:0 0 12px}
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:20px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+details{margin:6px 0}summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+summary::before{content:"▸";color:var(--mu)}details[open]>summary::before{content:"▾"}
+.kids{margin-left:10px;padding-left:14px;border-left:2px solid var(--bd)}
+.it{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}.it input{margin-top:4px}
+.it small{color:var(--mu);display:block}
+.tg{font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid;font-weight:600}
+.now{color:var(--now)}.next{color:var(--nx)}.later{color:var(--mu)}
+.pc{margin-left:auto;color:var(--mu);font-weight:400;font-size:13px}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.row b{width:130px;font-weight:500}.row .bar{flex:1;height:14px}.row span{width:44px;text-align:right;color:var(--mu)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left}
+.rule{display:flex;gap:10px}.rule b{color:var(--ac)}
+button.rs{background:none;border:1px solid var(--bd);color:var(--mu);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:12px}
+.cvw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:8px}
+.cvw svg{display:block;min-width:900px;width:100%}
+.nd{cursor:pointer}.nd rect{fill:var(--card);stroke-width:2}.nd text{fill:var(--tx);font-size:12.5px}.nd .c{fill:var(--mu);font-size:11px}
+.nd.sel rect{fill:var(--bd)}.nd.done rect{fill:var(--ac);stroke:var(--ac)}.nd.done text{fill:#fff}
+.ed{fill:none;stroke:var(--bd);stroke-width:2}
+.ex{display:flex;gap:6px;margin:0 0 8px}
+body{background:radial-gradient(1100px 480px at 85% -10%,color-mix(in srgb,var(--ac) 16%,transparent),transparent),var(--bg)}
+.w{max-width:1000px}
+.card{border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 26px -14px rgba(0,0,0,.2)}
+.hero{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:24px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#0b6b57,#1c5fb8 60%,#5b3fd1);box-shadow:0 22px 40px -22px rgba(28,95,184,.7)}
+.hero h1{font-size:27px;letter-spacing:-.02em;margin:2px 0 6px}.hero p{margin:0;opacity:.88;font-size:14px}.eyebrow{font-size:11px;letter-spacing:.14em;opacity:.78;font-weight:600}
+.ring,.mr{--p:0;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring{width:100px;height:100px;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.22) 0)}
+.ring b{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#1a52a8;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px}.stat b{display:block;font-size:22px;letter-spacing:-.02em}.stat small{color:var(--mu)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);padding:8px 0;margin:0 0 12px}
+.tabs button{transition:.15s}.tabs button:hover{transform:translateY(-1px)}
+h3.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:20px 0 8px}
+.fl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.fl li{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:10px;padding:8px 12px;font-size:14px}
+.gts,.phs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.gt{display:flex;gap:10px;align-items:center;background:var(--card);border:1px dashed var(--bd);border-radius:14px;padding:10px 12px;font-size:14px;opacity:.85}.gt.ok{border:1px solid var(--ac);opacity:1}.gt>span:first-child{font-size:20px}
+.bcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.bc{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;transition:.15s}.bc:hover{transform:translateY(-2px);border-color:var(--c)}
+.mr{width:54px;height:54px;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--bd) 0)}.mr b{width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:12px}
+.nx{font-size:12.5px;color:var(--mu);margin-top:2px}
+.ph{border-radius:14px;padding:12px;background:var(--card);border:1px solid var(--bd)}.ph.cur{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}.ph small{color:var(--mu);display:block}.ph b{display:block}.ph span{font-size:13px;color:var(--mu)}
+.cvw{background-image:radial-gradient(var(--bd) 1px,transparent 1px);background-size:18px 18px}.ed{opacity:.65}.nd rect{transition:.15s}.nd:hover rect{filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}#v>*{animation:up .3s ease both}
+</style></head><body><div class="w">
+<div id="hero"></div>
+
+
+<div class="tabs" id="tabs"></div><div id="v"></div>
+<p class="s"><button class="rs" onclick="resetAll()">Reset progress</button></p>
+</div>
+<script>
+// st: now/next/later. h = hours needed (estimate). when = target.
+const D=[
+{n:"🐍 Python & Programming",tag:"now",why:"Your core skill and income engine. Depth beats more projects.",k:[
+ {n:"Foundations",tag:"now",i:[
+  ["Functions, scope, return values (school)",6,"Dec 2026",1],
+  ["tkinter: windows, widgets, events",10,"Jan 2027"],
+  ["Files, JSON, error handling",6,"Jan 2027"]]},
+ {n:"OOP (your gap)",tag:"now",i:[
+  ["Classes, init, methods, attributes",8,"Jan 2027"],
+  ["Inheritance, composition, dunder methods",8,"Feb 2027"],
+  ["Rebuild one old project in OOP style",12,"Feb 2027"]]},
+ {n:"Engineering habits",tag:"next",i:[
+  ["Git + GitHub daily workflow, clean README",6,"Feb 2027"],
+  ["venv, pip, project structure",4,"Mar 2027"],
+  ["pytest: write tests for one project",8,"Mar 2027"],
+  ["Data structures and algorithms basics",25,"Apr–Jun 2027"]]},
+ {n:"Backend & data",tag:"next",i:[
+  ["SQL / SQLite",12,"Apr 2027"],
+  ["Flask or FastAPI: build a real API",20,"May 2027"],
+  ["Docker basics (fits your Linux skills)",8,"Jun 2027"]]},{n:'CS fundamentals & craft',tag:'next',i:[['Debugging method: read errors, print, breakpoints',4,'Feb 2027'],['Clean code: naming, small functions, docstrings',5,'Mar 2027'],['Big-O and choosing data structures',6,'May 2027'],['Read code from other developers on GitHub',0,'Weekly'],['Concurrency basics: threads vs async',8,'Jul 2027']]}]},
+{n:"🤖 AI Engineering",tag:"now",why:"Where you want to specialise. Build on Python, not instead of it.",k:[
+ {n:"Applied GenAI (you are here)",tag:"now",i:[
+  ["Prompt engineering basics",0,"Done",1],
+  ["Agentic ideas, local vs cloud AI",0,"Done",1],
+  ["Structured prompting and output evaluation",6,"Jan 2027"],
+  ["Document your Hermes / harness setup",4,"Jan 2027"]]},
+ {n:"Build with LLMs",tag:"next",i:[
+  ["LLM API calls from Python (tool / function calling)",10,"Mar 2027"],
+  ["Embeddings + RAG over your Obsidian notes",20,"Apr 2027"],
+  ["One agent project with tests and logs",25,"May–Jun 2027"],
+  ["Local models (Ollama) vs cloud: cost / speed notes",8,"Jun 2027"]]},
+ {n:"ML foundations",tag:"later",i:[
+  ["scikit-learn: regression, classification",20,"Jul–Aug 2027"],
+  ["Needs math gate: linear algebra + stats first",0,"Gate"],
+  ["PyTorch basics, small neural net",30,"Sep–Oct 2027"],
+  ["Portfolio: 3 polished AI projects",40,"Nov–Dec 2027"]]},{n:'Safety, cost & evaluation',tag:'next',i:[['Prompt injection and API-key safety basics',4,'Mar 2027'],['Track token cost and latency per project',3,'Apr 2027'],['Build a small eval set (20 test cases) for one app',6,'May 2027'],['Read one model card or paper summary a week',0,'Weekly']]}]},
+{n:"📐 Mathematics",tag:"now",why:"Weak trig/log blocks both calculus and AI. Fix it first.",k:[
+ {n:"Repair the base (urgent)",tag:"now",i:[
+  ["Trig: unit circle, identities, graphs",12,"Dec–Jan"],
+  ["Logs and exponentials: laws, equations",10,"Jan 2027"],
+  ["Algebra: complex equations, factoring, systems",10,"Jan–Feb"]]},
+ {n:"Calculus (school)",tag:"now",i:[
+  ["Limits and derivatives",0,"Done",1],
+  ["Integral basics (definite, indefinite)",0,"Done",1],
+  ["Integration techniques: substitution, parts",14,"Feb 2027"],
+  ["Applications: area, volume, motion",10,"Mar 2027"],
+  ["Do 5 problems daily from past papers",0,"Ongoing"]]},
+ {n:"Math for AI",tag:"next",i:[
+  ["Linear algebra: vectors, matrices (3Blue1Brown + exercises)",25,"Apr–May 2027"],
+  ["Probability and statistics basics",25,"Jun–Jul 2027"],
+  ["Gradients, partial derivatives, gradient descent",15,"Aug 2027"]]},{n:'Practice engine',tag:'now',i:[['Error notebook: log every wrong answer and why',0,'Daily'],['One-page formula sheet (trig, logs, derivatives, integrals)',3,'Jan 2027'],['Timed past paper every two weeks',12,'Ongoing'],['numpy arrays and matplotlib plots',8,'Mar 2027']]}]},
+{n:"🇨🇳 Chinese (HSK)",tag:"now",why:"You live there. Every week of delay costs daily quality of life.",k:[
+ {n:"HSK 1–2 solid",tag:"now",i:[
+  ["Pinyin and tones drilled (15 min/day)",8,"Dec 2026"],
+  ["HSK1 + HSK2 vocab in Anki (300 words)",25,"Jan–Feb"],
+  ["Daily survival phrases: shop, transport, campus",5,"Ongoing"]]},
+ {n:"HSK 3",tag:"next",i:[
+  ["HSK3 vocab (600 words total)",40,"Mar–Jun 2027"],
+  ["Speak 10 min/day with a classmate or app",20,"Ongoing"],
+  ["Take HSK3 exam",5,"Jun 2027"]]},
+ {n:"HSK 4",tag:"later",i:[
+  ["HSK4 vocab and reading (1200 words)",90,"Jul–Dec 2027"],
+  ["Read signs, menus, university notices",0,"Ongoing"]]},{n:'Chinese for daily life & IT',tag:'now',i:[['Install Pleco; switch some phone apps to Chinese',1,'Dec 2026'],['WeChat and Alipay phrases for payments and services',4,'Jan 2027'],['50 IT and campus words (server, network, password, login)',5,'Feb 2027'],['Write 3 sentences a day in a diary',0,'Daily']]}]},
+{n:"⚛️ Physics",tag:"next",why:"Low pressure; it also trains the same maths you need.",k:[
+ {n:"Mechanics",tag:"next",i:[
+  ["Kinematics equations and graphs",8,"Feb 2027"],
+  ["Newton's laws and dynamics problems",10,"Mar 2027"],
+  ["Energy, work, momentum",10,"Apr 2027"]]},
+ {n:"Later topics",tag:"later",i:[
+  ["Waves and electricity",20,"Aug 2027"],
+  ["Use calculus to derive motion formulas",6,"Jun 2027"]]}]},
+{n:"💼 Career & Income",tag:"now",why:"Remote income and visible proof of skill keep you financially stable.",k:[
+ {n:"Stabilise income",tag:"now",i:[
+  ["Keep sysadmin gig; write runbooks and monitoring checklist",4,"Dec 2026"],
+  ["Track hours and income monthly",1,"Monthly"],
+  ["Savings buffer goal (3 months of expenses)",0,"Ongoing"]]},
+ {n:"Finish and showcase",tag:"now",i:[
+  ["Finish student management system, handover docs, backup plan",20,"Jan–Feb"],
+  ["Write case study: problem, design, result",5,"Feb 2027"],
+  ["GitHub profile with 3 pinned projects",6,"Mar 2027"]]},
+ {n:"Open doors",tag:"next",i:[
+  ["CV and LinkedIn: sysadmin plus AI builder",5,"Mar 2027"],
+  ["Freelance profile (small automation / AI jobs)",6,"Apr 2027"],
+  ["One certificate (e.g. Linux admin) if cheap",30,"Summer 2027"]]},{n:'Money & contracts',tag:'next',i:[['Check tax and visa rules for remote work as a student in China',3,'Feb 2027'],['Set up an international payment method',2,'Mar 2027'],['Learn to quote a small project and write a simple contract',4,'Apr 2027']]}]},
+{n:"🐧 Linux & Second Brain",tag:"next",why:"Already strong. Maintain, do not expand.",k:[
+ {n:"Maintain",tag:"next",i:[
+  ["Obsidian: one weekly note per subject + this dashboard",1,"Weekly"],
+  ["Bash scripting for your admin tasks",8,"Mar 2027"],
+  ["Pause new random projects (see Stabilize tab)",0,"Rule"]]}]},
+{n:'🔐 Net, Security & Ops',tag:'next',why:'You manage systems for a company. Networking and security make you hireable, not just a hobbyist.',k:[
+{n:'Security hygiene',tag:'now',i:[['Password manager + 2FA everywhere',2,'Dec 2026'],['SSH keys, firewall and fail2ban on your servers',5,'Jan 2027'],['3-2-1 backups for the company and student system',4,'Jan 2027'],['OWASP Top 10 check on the student system',8,'Feb 2027']]},
+{n:'Networking fundamentals',tag:'next',i:[['TCP/IP, ports, DNS, HTTP basics',8,'Mar 2027'],['Subnetting and routing basics',6,'Apr 2027'],['Wireshark / tcpdump: read real traffic',5,'May 2027']]},
+{n:'Ops & deployment',tag:'next',i:[['Monitoring and logs (Uptime Kuma / Grafana)',8,'Apr 2027'],['Cron and Ansible to automate admin tasks',10,'May 2027'],['Deploy a project on a VPS with HTTPS',8,'Jun 2027'],['GitHub Actions: run tests on every push',5,'Jul 2027']]}]},
+{n:'🧠 Study System',tag:'now',why:'A better method multiplies every hour you put into the other branches.',k:[
+{n:'Learn how to learn',tag:'now',i:[['Spaced repetition for all subjects (Anki + notes)',3,'Dec 2026'],['Pomodoro 25/5 for focus blocks',0,'Daily'],['Feynman method: explain a topic simply in Obsidian',0,'Weekly'],['Monthly review: what worked, what to drop',1,'Monthly']]},
+{n:'Communication',tag:'next',i:[['Technical English: clear READMEs and bug reports',5,'Feb 2027'],['Explain a project in 2 minutes (demo pitch)',3,'Mar 2027'],['Professional email and messaging for clients',2,'Mar 2027']]},
+{n:'Health & sustainability',tag:'now',i:[['Sleep 7+ hours on a fixed schedule',0,'Daily'],['Exercise 3 times a week',0,'Weekly'],['One full rest day each week',0,'Weekly']]}]}
+];
+const W=[["Python / AI",6,"#0f6e56"],["Mathematics",4,"#1c7ed6"],["Chinese",5,"#d9480f"],["Physics",1.5,"#8a5cf6"],["Sysadmin job",4,"#6b6a63"],["School projects",3,"#c2a000"],["Review + Obsidian",1,"#e64980"]];
+const P=[["Phase 1 · Stabilise","Dec 2026 – Jan 2027","Fix trig/log, OOP, Chinese routine; finish the student system; drop random side projects."],
+["Phase 2 · Foundations","Feb – Jun 2027","Integration, linear algebra, HSK3, git/tests/SQL/API, first RAG project, mechanics."],
+["Phase 3 · Build","Jul – Dec 2027","Stats, scikit-learn, PyTorch basics, agent portfolio, HSK4 progress, freelance work."]];
+const R=[["WIP limit:","Max 3 active things at once (e.g. Python OOP, Chinese, Math). Everything else waits in the Later list."],
+["Chinese daily:","15–30 minutes every day, never skipped. Short daily sessions beat weekend marathons."],
+["Math gate:","Do not start deep learning until trig, logs and basic linear algebra are done."],
+["Finish before starting:","You have ~30 projects. Finish and document 3, not 30. Each project needs a README and a test."],
+["Exams first:","Before school exams, cut AI/Physics time to 1 h/week and put the hours into the exam subject."],
+["Sunday review (30 min):","Tick items, write what you learned in Obsidian, choose next week's top 3 tasks."],
+["Protect income:","Sysadmin work stays at about 4 h/week. Write runbooks so it never grows into more."],
+["Health floor:","Sleep, exercise, and one rest day. A burnt-out builder learns nothing."]];
+let S={};try{S=JSON.parse(localStorage.getItem("rm")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("rm",JSON.stringify(S))}catch(e){}};
+let tab="tree",c=0;D.forEach((b,bi)=>b.k.forEach((g,gi)=>g.i.forEach((it,ii)=>{it.id=bi+"-"+gi+"-"+ii;if(it[3]&&S[it.id]===undefined)S[it.id]=1;})));
+const cnt=(its)=>{let d=its.filter(x=>S[x.id]).length;return[d,its.length]};
+const all=b=>b.k.flatMap(g=>g.i);
+function tg(t){return `<span class="tg ${t}">${t.toUpperCase()}</span>`}
+function tree(){return D.map((b,bi)=>{const[d,t]=cnt(all(b));return `<div class="card" style="border-left:4px solid ${BC[bi]}"><details ${b.tag=="now"?"open":""}><summary>${b.n} ${tg(b.tag)}<span class="pc">${d}/${t}</span></summary>
+<div class="bar" style="margin:8px 0"><i style="width:${d/t*100}%"></i></div><p class="s">${b.why}</p><div class="kids">`+
+b.k.map(g=>{const[a,z]=cnt(g.i);return `<details ${g.tag=="now"?"open":""}><summary>${g.n} ${tg(g.tag)}<span class="pc">${a}/${z}</span></summary><div class="kids">`+
+g.i.map(x=>`<label class="it"><input type="checkbox" ${S[x.id]?"checked":""} onchange="tk('${x.id}',this.checked)"><span>${x[0]}<small>${x[1]?x[1]+" h · ":""}${x[2]}</small></span></label>`).join("")+`</div></details>`}).join("")+`</div></details></div>`}).join("")}
+function plan(){const T=W.reduce((a,b)=>a+b[1],0);
+return `<div class="card"><b>Suggested week (${T} h outside class)</b>`+W.map(w=>`<div class="row"><b>${w[0]}</b><div class="bar"><i style="width:${w[1]/6*100}%;background:${w[2]}"></i></div><span>${w[1]} h</span></div>`).join("")+`</div>
+<div class="card"><b>Daily rhythm</b><div class="wrap"><table><tr><th>When</th><th>What</th></tr>
+<tr><td>Morning, 20 min</td><td>Chinese: Anki + tones</td></tr><tr><td>After class, 45 min</td><td>Math: 5 problems (trig/log first)</td></tr>
+<tr><td>Evening, 60–90 min</td><td>Python/AI focus block (Mon, Wed, Fri, Sat) or sysadmin work (Tue/Thu)</td></tr>
+<tr><td>Sat, 90 min</td><td>Physics + project</td></tr><tr><td>Sun, 30 min</td><td>Weekly review in Obsidian</td></tr></table></div></div>
+<div class="grid">`+P.map(p=>`<div class="card"><b>${p[0]}</b><div class="s" style="margin:0">${p[1]}</div><p style="margin:6px 0 0;font-size:14px">${p[2]}</p></div>`).join("")+`</div>`}
+function stab(){return `<div class="card"><b>Where you stand</b><p style="font-size:14px;margin:6px 0 0"><b style="color:var(--ac)">Strong:</b> AI awareness, Linux, agents, shipping real projects, income skills.<br><b style="color:var(--now)">Gaps:</b> trig/logs, OOP depth, Chinese, testing and structure. The risk is breadth without depth and too many parallel things.</p></div>`+
+R.map(r=>`<div class="card rule"><div><b>${r[0]}</b> ${r[1]}</div></div>`).join("")+
+`<div class="card"><b>Missing items added for you</b><p style="font-size:14px;margin:6px 0 0">Git and tests, SQL and APIs, income tracking, a CV/GitHub profile, a savings buffer, rest and health, and a weekly review habit.</p></div>`}
+function dash(){const g=D.map(b=>{const[d,t]=cnt(all(b));return `<div class="row"><b>${b.n.split(" ").slice(1).join(" ")}</b><div class="bar"><i style="width:${d/t*100}%"></i></div><span>${Math.round(d/t*100)}%</span></div>`}).join("");
+const nows=D.flatMap(b=>b.k.filter(k=>k.tag=="now").flatMap(k=>k.i.filter(x=>!S[x.id]).slice(0,1).map(x=>`<li>${x[0]} <small class="s">(${x[2]})</small></li>`)));
+return `<div class="card"><b>Progress by branch</b>${g}</div><div class="card"><b>Do next (first open item per active group)</b><ul style="margin:6px 0 0;padding-left:20px;font-size:14px">${nows.join("")}</ul></div>`}
+function render(){
+ const ai=D.flatMap(all),d=ai.filter(x=>S[x.id]).length;
+ hero(d,ai);
+ const T={dash:["Dashboard",dash2],tree:["Tree",tree],canvas:["Canvas",canvas],plan:["Time plan",plan],stab:["Stabilize",stab]};
+ document.getElementById("tabs").innerHTML=Object.keys(T).map(k=>`<button class="${k==tab?"on":""}" onclick="go('${k}')">${T[k][0]}</button>`).join("");
+ const open=[...document.querySelectorAll("details")].map(x=>x.open);
+ document.getElementById("v").innerHTML=T[tab][1]();
+ if(tab=="tree")document.querySelectorAll("details").forEach((x,i)=>{if(open[i]!==undefined&&open.length)x.open=open[i]});
+}
+const BC=['#0f9d7a','#6c5ce7','#2f80ed','#e5484d','#8e4ec6','#d9930d','#12a594','#c2410c','#db2777'];
+function bc(n){return n.id=='root'?'var(--ac)':BC[parseInt(n.id.replace(/^[bg]/,''))]||'var(--mu)'}
+const RES={'Foundations':'CS50P (free) · Python docs tkinter tutorial','OOP (your gap)':'Real Python OOP series · Corey Schafer videos','Engineering habits':'Pro Git book · pytest docs · NeetCode','Backend & data':'SQLBolt · FastAPI tutorial · Docker get-started','CS fundamentals & craft':'CS50x · Grokking Algorithms','Applied GenAI (you are here)':'Anthropic prompt guide · your Obsidian prompt log','Build with LLMs':'Provider API docs · Hugging Face course · LlamaIndex docs','ML foundations':'Andrew Ng ML course · scikit-learn tutorials · Karpathy videos','Safety, cost & evaluation':'OWASP LLM Top 10','Repair the base (urgent)':'Khan Academy trig · Professor Leonard','Calculus (school)':'Paul Online Math Notes · Professor Leonard','Math for AI':'3Blue1Brown · MIT 18.06 · Khan Academy stats','Practice engine':'Desmos · NumPy quickstart','HSK 1–2 solid':'HSK Online · Hello Chinese · Anki HSK decks · Pleco','HSK 3':'HSK 3 standard course · iTalki tutor · Du Chinese','HSK 4':'HSK 4 standard course · graded readers','Chinese for daily life & IT':'Pleco · Baidu Translate to double-check','Mechanics':'Physics Classroom · Khan Academy physics','Stabilise income':'Notion or a spreadsheet for hours and income','Finish and showcase':'GitHub README guides','Open doors':'roadmap.sh · GitHub profile guide','Money & contracts':'Wise · a local accountant for tax questions','Security hygiene':'Bitwarden · OWASP Top 10 · Lynis audit','Networking fundamentals':'Professor Messer · Cisco Networking Basics','Ops & deployment':'Uptime Kuma · Ansible docs · GitHub Actions docs','Learn how to learn':'Anki · Obsidian · Learning How to Learn (Coursera)','Communication':'Google Technical Writing course'};
+function hero(d,ai){const hl=ai.reduce((a,x)=>a+(S[x.id]?0:x[1]),0),p=Math.round(d/ai.length*100),nw=D.filter(b=>b.tag=='now').length;document.getElementById('hero').innerHTML=`<div class="hero"><div><div class="eyebrow">LEARNING OS · UPDATED DEC 2026</div><h1>Roadmap to AI engineer</h1><p>Student in China · Python and AI builder · remote income. Tick steps as you finish; progress saves in this browser.</p></div><div class="ring" style="--p:${p}"><b>${p}%</b></div></div><div class="stats"><div class="stat"><b>${d}/${ai.length}</b><small>steps done</small></div><div class="stat"><b>${hl} h</b><small>study hours left</small></div><div class="stat"><b>~${Math.ceil(hl/17)} wk</b><small>at 17 h/week</small></div><div class="stat"><b>${D.length}</b><small>branches (${nw} active)</small></div></div>`}
+function dash2(){
+ const G=[['RAG & agents',['0-1-2','0-2-0','0-3-1'],'OOP rebuild · git · API'],['Deep learning',['2-0-0','2-0-1','2-2-0','2-2-2','1-2-0'],'trig · logs · linear algebra · gradients · scikit-learn'],['Freelance-ready',['5-1-0','5-1-1','5-1-2','0-3-1'],'finished system · case study · GitHub · API']];
+ const gt=G.map(g=>{const n=g[1].filter(i=>S[i]).length,ok=n==g[1].length;return `<div class="gt ${ok?'ok':''}"><span>${ok?'🔓':'🔒'}</span><div><b>${g[0]}</b><div class="nx">${g[2]}</div></div><span class="pc">${n}/${g[1].length}</span></div>`}).join('');
+ const cards=D.map((b,bi)=>{const its=all(b),c=cnt(its),p=Math.round(c[0]/c[1]*100),hl=its.reduce((a,x)=>a+(S[x.id]?0:x[1]),0),nx=its.find(x=>!S[x.id]);return `<div class="bc" style="--c:${BC[bi]}"><div class="mr" style="--p:${p}"><b>${p}%</b></div><div><b>${b.n}</b><div class="nx">${c[0]}/${c[1]} · ${hl} h left</div><div class="nx">${nx?'Next: '+nx[0]:'All done 🎉'}</div></div></div>`}).join('');
+ const fl=D.flatMap((b,bi)=>b.k.filter(k=>k.tag=='now').flatMap(k=>{const x=k.i.find(x=>!S[x.id]);return x?[`<li style="--c:${BC[bi]}"><b>${b.n.split(' ')[0]} ${k.n}:</b> ${x[0]} <span class="nx">· ${x[2]}</span></li>`]:[]})).join('');
+ const ph=P.map((p,i)=>`<div class="ph ${i==0?'cur':''}"><small>${p[1]}</small><b>${p[0]}</b><span>${p[2]}</span></div>`).join('');
+ return `<h3 class="sec">Focus now</h3><ul class="fl">${fl}</ul><h3 class="sec">Unlock gates</h3><div class="gts">${gt}</div><h3 class="sec">Branches</h3><div class="bcg">${cards}</div><h3 class="sec">Phases</h3><div class="phs">${ph}</div>`}
+const HOW={'CS fundamentals & craft':'Pick one weakness per month. Debug with a written hypothesis before changing code. Refactor one old script each week.','Safety, cost & evaluation':'Never commit keys. Log tokens per call. Write test prompts with expected answers so you notice regressions.','Practice engine':'Keep a notebook of every mistake. Redo each one after 7 days. Time yourself on past papers to find weak spots.','Chinese for daily life & IT':'Learn words you meet today: payments, transport, campus, IT. Say them aloud to a real person within 24 hours.','Money & contracts':'Keep income and rules simple and written down. Ask the university or a local accountant before taking foreign clients.','🔐 Net, Security & Ops':'Secure what you already run, then learn how traffic flows, then automate and deploy.','Security hygiene':'Do the checklist on your company servers and the student system first; one fix per day.','Networking fundamentals':'Use a home lab: capture your own traffic, then trace a web request from DNS to HTTP.','Ops & deployment':'Deploy one real project end to end; add monitoring, then automate the boring parts.','🧠 Study System':'Fix how you study before adding more subjects.','Learn how to learn':'Use active recall, not rereading. Put every new idea into Anki or an Obsidian note within a day.','Communication':'Write as if the reader is a stranger. Every project gets a README with a screenshot and a one-line pitch.','Health & sustainability':'Treat these as non-negotiable. They protect everything else on the roadmap.',"🐍 Python & Programming":"Rule: one active Python topic at a time. Learn a concept, then write a 30-line program using it from memory.","Foundations":"Finish school functions first, then build a small tkinter tool (e.g. unit converter). Save files as JSON.","OOP (your gap)":"Write 3 tiny class exercises (Bank, Student, Inventory). Then rewrite one old script as classes. Explain it aloud.","Engineering habits":"Commit daily to GitHub. Add 5 tests to one project. Do 2 algorithm problems each week.","Backend & data":"Build a small API with a SQLite database that your student system could use. Wrap it in Docker.","🤖 AI Engineering":"Build on Python. Each stage ends with one working project in GitHub and a short write-up.","Applied GenAI (you are here)":"Keep a prompt log in Obsidian: prompt, result, what changed. Write down your Hermes setup so you can reproduce it.","Build with LLMs":"Start with a script calling an LLM API with one tool. Then add embeddings over your notes (RAG). Then one agent with logs.","ML foundations":"Only start after the math gate. Follow one course, run every notebook yourself, then change the data.","📐 Mathematics":"5 problems a day beats 2 hours on Sunday. Mark mistakes in a notebook and redo them after a week.","Repair the base (urgent)":"Use Khan Academy or past papers. Memorise the unit circle and log laws. Retest weak topics every Saturday.","Calculus (school)":"Do past-paper integrals. For each technique, write the rule, one worked example and one you solve alone.","Math for AI":"Use 3Blue1Brown videos then exercises. Code each idea in Python (numpy) to see it work.","🇨🇳 Chinese (HSK)":"Daily beats long. Anki every morning, speak one sentence aloud, and use Chinese for one real task a day.","HSK 1–2 solid":"Learn tones before words. 10 new words a day in Anki, and review every day. Shadow a short audio clip.","HSK 3":"Find a language partner or classmate. Read simple texts. Book the exam date now so you have a deadline.","HSK 4":"Move to graded readers and listening. Take one mock test per month.","⚛️ Physics":"One topic at a time. For each: formula sheet, 5 worked problems, then link it to calculus.","Mechanics":"Draw a diagram for every problem. List knowns, find the formula, solve, check units.","Later topics":"Start after mechanics. Re-derive motion formulas with integrals to join physics and math.","💼 Career & Income":"Income stays stable first, growth second. Keep proof of work visible online.","Stabilise income":"Log hours, write runbooks, automate repeated admin tasks so the job stays at about 4 h/week.","Finish and showcase":"Freeze features, test with a few users, write docs, then write a one-page case study with screenshots.","Open doors":"Update CV and GitHub. Post one project a month. Apply for 2 small freelance jobs to test the market.","🐧 Linux & Second Brain":"You are already strong; maintain and use it to support your studies.","Maintain":"One Obsidian note per subject per week. Automate backups. Do not start new side projects until a current one ships."};
+let cv={sel:"root",o:{b0:1}};
+function canvas(){
+ const RH=34,X=[0,170,430,680],Wd=[120,230,210,290],nodes=[],links=[],by={};let cur=0;
+ const root={id:"root",t:"📍 Me now",tag:"now",d:0,kids:D.map((b,bi)=>({id:"b"+bi,t:b.n,tag:b.tag,ref:b,cn:cnt(all(b)),kids:cv.o["b"+bi]?b.k.map((g,gi)=>({id:"g"+bi+"-"+gi,t:g.n,tag:g.tag,ref:g,cn:cnt(g.i),par:b,kids:cv.o["g"+bi+"-"+gi]?g.i.map(x=>({id:x.id,t:x[0],tag:S[x.id]?"done":g.tag,it:x,par:g})):null})):null}))};
+ function lay(n,d){n.d=d;by[n.id]=n;if(n.kids&&n.kids.length){const ys=n.kids.map(k=>lay(k,d+1));n.y=(ys[0]+ys[ys.length-1])/2;n.kids.forEach(k=>links.push([n,k]))}else{n.y=cur;cur+=RH}nodes.push(n);return n.y}
+ lay(root,0);const H=cur+10,col={now:"var(--now)",next:"var(--nx)",later:"var(--mu)",done:"var(--ac)"};
+ const tr=(s,m)=>s.length>m?s.slice(0,m-1)+"…":s;
+ let s=`<svg viewBox="0 0 990 ${H}" xmlns="http://www.w3.org/2000/svg">`;
+ links.forEach(([a,b])=>{const x1=X[a.d]+Wd[a.d],y1=a.y+17,x2=X[b.d],y2=b.y+17,m=(x1+x2)/2;s+=`<path class="ed" style="stroke:${bc(b)}" d="M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}"/>`});
+ nodes.forEach(n=>{const x=X[n.d],w=Wd[n.d],c=n.cn?n.cn[0]+"/"+n.cn[1]:"",mark=n.kids===null?" ＋":"";
+  s+=`<g class="nd ${n.tag=="done"?"done":""} ${cv.sel==n.id?"sel":""}" onclick="pick('${n.id}')"><rect x="${x}" y="${n.y+3}" width="${w}" height="28" rx="8" style="stroke:${bc(n)}"/><circle cx="${x+12}" cy="${n.y+17}" r="3.5" style="fill:${col[n.tag]}"/><text x="${x+22}" y="${n.y+22}">${(n.tag=="done"?"✓ ":"")+tr(n.t,n.d==3?38:n.d==0?12:n.d==1?22:20)+mark}</text>${c?`<text class="c" x="${x+w-8}" y="${n.y+22}" text-anchor="end">${c}</text>`:""}</g>`});
+ s+="</svg>";
+ const n=by[cv.sel]||root;let p="";
+ if(n.id=="root")p=`<b>📍 Status: where I am now</b><p style="font-size:14px"><b style="color:var(--ac)">Strong:</b> AI awareness, Linux, agents, shipping projects.<br><b style="color:var(--now)">Gaps:</b> trig/logs, OOP depth, Chinese, tests and git.<br><b>Now:</b> Python functions/tkinter, calculus integrals, HSK2, a student system near launch.</p><p class="s">Click a branch to grow it. Click a group to open its steps. Click a step to read how to do it and tick it.</p>`;
+ else if(n.it){const x=n.it;p=`<b>${x[0]}</b> ${tg(n.par.tag)}<p style="font-size:14px"><b>How:</b> ${HOW[n.par.n]}<br><b>Resources:</b> ${RES[n.par.n]||'your notes + past papers'}<br><b>Time:</b> ${x[1]?x[1]+" h":"no fixed time (habit)"} · <b>Target:</b> ${x[2]}<br><b>Done when:</b> you can do it without notes and have a working example saved.</p><label class="it"><input type="checkbox" ${S[x.id]?"checked":""} onchange="tk('${x.id}',this.checked)"> Mark as done</label>`}
+ else{const r=n.ref;p=`<b>${n.t}</b> ${tg(n.tag)} <span class="pc">${n.cn[0]}/${n.cn[1]} done</span><p style="font-size:14px">${r.why?"<b>Why:</b> "+r.why+"<br>":""}<b>How:</b> ${HOW[n.t]}${RES[n.t]?'<br><b>Resources:</b> '+RES[n.t]:''}</p>`}
+ return `<div class="ex"><button class="rs" onclick="cvAll(1)">Expand all</button><button class="rs" onclick="cvAll(0)">Collapse all</button></div><div class="cvw">${s}</div><div class="card" style="margin-top:10px">${p}</div>`}
+function pick(id){if(id!="root"&&isNaN(id[0])){if(cv.sel!=id)cv.o[id]=1;else cv.o[id]=!cv.o[id]}cv.sel=id;render()}
+function cvAll(v){cv.o={};if(v)D.forEach((b,bi)=>{cv.o["b"+bi]=1;b.k.forEach((g,gi)=>cv.o["g"+bi+"-"+gi]=1)});render()}
+function go(t){tab=t;render()}
+function tk(id,v){S[id]=v?1:0;save();render()}
+function resetAll(){S={};D.forEach((b,bi)=>b.k.forEach((g,gi)=>g.i.forEach((it,ii)=>{if(it[3])S[bi+"-"+gi+"-"+ii]=1})));save();render()}
+render();
+</script></body></html>

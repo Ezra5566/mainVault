@@ -566,4 +566,4 @@ def sortedSquares(nums):
 
 - Next: [[02-Strings & Hashing]] — the hash‑map template returns, plus KMP & Z‑function.
 - Back to the index: [[LeetCode - Map of Content]].
-- The Python idioms (dict, set, slice, comprehension) are explained in [[05-AI-Research/Deep Dives/Python]].
+- The Python idioms (dict, set, slice, comprehension) are explained in [[Python]].
